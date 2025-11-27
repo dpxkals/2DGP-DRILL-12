@@ -172,11 +172,17 @@ class Zombie:
         pass
 
     def get_ball_count_comparison(self):
-        if self.ball_count > common.ball_count:
+        if self.ball_count > common.boy.ball_count:
             return BehaviorTree.SUCCESS
         else:
             return BehaviorTree.FAIL
         pass
+
+    def escape_form_boy(self):
+        # 여기를 채우시오.
+        self.state = 'Walk'
+        # 소년으로부터 도망
+        self.move_little_to(common.boy.x + 10, common.boy.y + 10)
 
     def build_behavior_tree(self):
         # 여기를 채우시오.
