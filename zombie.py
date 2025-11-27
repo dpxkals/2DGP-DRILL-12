@@ -178,11 +178,15 @@ class Zombie:
             return BehaviorTree.FAIL
         pass
 
-    def escape_form_boy(self):
+    def escape_form_boy(self, r = 5):
         # 여기를 채우시오.
         self.state = 'Walk'
         # 소년으로부터 도망
         self.move_little_to(common.boy.x + 10, common.boy.y + 10)
+        if self.distance_less_than(common.boy.x + 10, common.boy.y + 10, self.x, self.y, r):
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.RUNNING
 
     def build_behavior_tree(self):
         # 여기를 채우시오.
