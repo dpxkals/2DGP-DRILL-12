@@ -213,7 +213,7 @@ class Zombie:
 
         if_boy_nearby_chase = Sequence('공 개수가 더 많으면 추적',c1, a6, a4)
         if_boy_nearby_chase_or_escape = Selector('행동 결정',if_boy_nearby_chase,a7)
-        root = Selector('소년과 가까이 있지 않다면 배회 가깝다면 추적, 도망 선택',if_boy_nearby_chase_or_escape, wander)
+        root = Selector('소년과 가까이 있지 않다면 배회 가깝다면 추적, 도망 선택',if_boy_nearby_chase, wander)
 
         self.bt = BehaviorTree(root)
         pass
