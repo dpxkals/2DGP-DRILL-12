@@ -171,7 +171,12 @@ class Zombie:
         return BehaviorTree.SUCCESS
         pass
 
-
+    def get_ball_count_comparison(self):
+        if self.ball_count > common.ball_count:
+            return BehaviorTree.SUCCESS
+        else:
+            return BehaviorTree.FAIL
+        pass
 
     def build_behavior_tree(self):
         # 여기를 채우시오.
